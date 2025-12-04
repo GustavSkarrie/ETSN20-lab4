@@ -11,8 +11,7 @@ public class main {
         if (inputs.length == 3 && inputs[0].toLowerCase().equals("search")) {
             String searchString = inputs[1].toLowerCase();
 
-            InputStream is = new FileInputStream(inputs[2]);
-            Scanner fileScanner = new Scanner(is, StandardCharsets.UTF_8.name());
+            Scanner fileScanner = new Scanner(new File(inputs[2]), StandardCharsets.UTF_8.name());
             
             while (fileScanner.hasNextLine()) {
                 String line = fileScanner.nextLine();
@@ -20,6 +19,8 @@ public class main {
                 if (line.toLowerCase().contains(searchString))
                     System.out.println(line);
             }
+
+            fileScanner.close();
         }
     }
 }
